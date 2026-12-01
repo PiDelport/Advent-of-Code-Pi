@@ -1,0 +1,33 @@
+cabal-version: 3.14
+name: aoc2026
+version: 0.1.0.0
+license: NONE
+author: Pi Delport
+maintainer: pjdelport@gmail.com
+build-type: Simple
+
+common warnings
+  ghc-options: -Wall
+
+library
+  import: warnings
+  hs-source-dirs: src
+  default-language: GHC2021
+  build-depends:
+    base,
+    containers,
+    filepath,
+
+  exposed-modules:
+    Base,
+    Day1DustyShed,
+
+test-suite aoc2026-test
+  import: warnings
+  default-language: Haskell2010
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  build-depends:
+    aoc2026,
+    base,
