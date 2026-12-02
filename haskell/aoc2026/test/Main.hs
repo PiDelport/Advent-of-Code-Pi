@@ -1,6 +1,7 @@
 module Main (main) where
 
 import qualified Day1DustyShed as Day1
+import qualified Day2FulminatingFarmland as Day2
 
 -- XXX: Use "cabal run aoc2026-test", not "cabal test".
 
@@ -10,6 +11,7 @@ main = do
   putStrLn "Advent of Code 2026!"
 
   day 1 "Dusty Shed" Day1.test1 Day1.test2
+  day 2 "Fulminating Farmland" Day2.test1 Day2.test2
 
   putStrLn ""
  where

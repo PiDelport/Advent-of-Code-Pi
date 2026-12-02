@@ -21,6 +21,7 @@ library
   exposed-modules:
     Base,
     Day1DustyShed,
+    Day2FulminatingFarmland,
 
 test-suite aoc2026-test
   import: warnings
