@@ -11,7 +11,7 @@ module Day2FulminatingFarmland (
   test2,
 ) where
 
-import Data.List (elemIndex, sortOn)
+import Data.List (elemIndex, nub, sortOn)
 import Data.Maybe (fromMaybe)
 
 import Base (unsafeReadInputLines, (~~))
@@ -82,6 +82,9 @@ test1 =
   [ map solution1 example1 ~~ [16, 11, 30, 35]
   , map solution1 input ~~ [3697]
   ]
+    ~~ [ map solution1' example1
+       , map solution1' input
+       ]
 
 -- * Part 2
 
@@ -107,3 +110,19 @@ test2 =
   [ map solution2 example2 ~~ [32, 33, 55, 103]
   , map solution2 input ~~ [6109]
   ]
+    ~~ [ map solution2' example2 ~~ [32, 33, 55, 103]
+       , map solution2' input ~~ [6109]
+       ]
+
+-- * Simplification
+
+-- | Simplify Part 1 by computing pairwise offsets separately, and summing.
+solution1' :: Program -> Distance
+solution1' program = sum $ zipWith offset ('r' : program) program
+
+-- | Simplify Part 2 by factoring out the repeats.
+solution2' :: Program -> Distance
+solution2' program = solution1' program' + (cycleSize * repeats)
+ where
+  program' = rearrangeFurthest (nub program)
+  repeats = length program - length program'
