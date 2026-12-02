@@ -34,4 +34,4 @@ x ~~ y
   | x == y = x
   | otherwise = error ("error: " <> show x <> " ≠ " <> show y)
 
-infix 4 ~~
+infixr 4 ~~
