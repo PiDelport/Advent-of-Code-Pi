@@ -2,7 +2,7 @@ module Base (
   unsafeReadInputLines,
   unsafeParseInputWith,
   unsafeParseInput,
-  (===),
+  (~~),
 ) where
 
 import GHC.IO.Unsafe (unsafePerformIO)
@@ -29,9 +29,9 @@ unsafeParseInput = unsafeParseInputWith read
 
 -- * Interactive testing helpers
 
-(===) :: (Eq a, Show a) => a -> a -> a
-x === y
+(~~) :: (Eq a, Show a) => a -> a -> a
+x ~~ y
   | x == y = x
-  | otherwise = error ("error: " <> show x <> " =/= " <> show y)
+  | otherwise = error ("error: " <> show x <> " ≠ " <> show y)
 
-infix 4 ===
+infix 4 ~~

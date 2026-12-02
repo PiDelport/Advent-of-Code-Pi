@@ -13,7 +13,7 @@ import Data.List (sortOn)
 
 import Data.IntMap.Strict qualified as IM
 
-import Base (unsafeParseInput, (===))
+import Base (unsafeParseInput, (~~))
 
 type ID = Int
 
@@ -58,8 +58,8 @@ solution1 = product . mostCommon 3
 -- [186276,273992372]
 test1 :: [Int]
 test1 =
-  [ solution1 example === 186276
-  , solution1 input === 273992372
+  [ solution1 example ~~ 186276
+  , solution1 input ~~ 273992372
   ]
 
 -- * Part 2
@@ -80,6 +80,6 @@ solution2 = product . leastCommon 3
 -- [193050,100606968]
 test2 :: [Int]
 test2 =
-  [ solution2 example === 193050
-  , solution2 input === 100606968
+  [ solution2 example ~~ 193050
+  , solution2 input ~~ 100606968
   ]

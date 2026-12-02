@@ -14,7 +14,7 @@ module Day2FulminatingFarmland (
 import Data.List (elemIndex, sortOn)
 import Data.Maybe (fromMaybe)
 
-import Base (unsafeReadInputLines, (===))
+import Base (unsafeReadInputLines, (~~))
 
 -- | One of "roygbv".
 type Waypoint = Char
@@ -79,8 +79,8 @@ solution1 program = totalDistance
 -- [[16,11,30,35],[3697]]
 test1 :: [[Distance]]
 test1 =
-  [ map solution1 example1 === [16, 11, 30, 35]
-  , map solution1 input === [3697]
+  [ map solution1 example1 ~~ [16, 11, 30, 35]
+  , map solution1 input ~~ [3697]
   ]
 
 -- * Part 2
@@ -104,6 +104,6 @@ solution2 = solution1 . rearrangeFurthest
 -- [[32,33,55,103],[6109]]
 test2 :: [[Distance]]
 test2 =
-  [ map solution2 example2 === [32, 33, 55, 103]
-  , map solution2 input === [6109]
+  [ map solution2 example2 ~~ [32, 33, 55, 103]
+  , map solution2 input ~~ [6109]
   ]
