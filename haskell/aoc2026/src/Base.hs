@@ -1,4 +1,5 @@
 module Base (
+  unsafeReadInputLines,
   unsafeParseInputWith,
   unsafeParseInput,
   (===),
@@ -14,14 +15,14 @@ import System.IO (readFile')
 basePath :: String
 basePath = "inputs/2026"
 
-readInputLines :: FilePath -> IO [String]
-readInputLines filename =
-  lines <$> readFile' (basePath </> filename)
+unsafeReadInputLines :: FilePath -> [String]
+unsafeReadInputLines filename =
+  (lines . unsafePerformIO . readFile')
+    (basePath </> filename)
 
 unsafeParseInputWith :: (String -> a) -> FilePath -> [a]
 unsafeParseInputWith parse filename =
-  unsafePerformIO $
-    map parse <$> readInputLines filename
+  map parse $ unsafeReadInputLines filename
 
 unsafeParseInput :: (Read a) => FilePath -> [a]
 unsafeParseInput = unsafeParseInputWith read
